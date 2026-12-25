@@ -204,6 +204,14 @@ figcaption {
   text-decoration: underline;
   text-decoration-thickness: 2px;
 }
+/* Two even rows on phones, where the links don't fit on one */
+@media (max-width: 440px) {
+  .site-header ul {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    column-gap: 24px;
+  }
+}
 .site-footer {
   display: flex;
   gap: 24px;
