@@ -63,7 +63,7 @@ Put images in `src/images/` at any size. The build converts them to WebP in seve
 {% video "/images/demo.mp4", "/images/poster.webp", "Optional caption" %}
 ```
 
-There are also a few small games, which work anywhere with `{% game "hoop" %}`, `{% game "bull" %}`, or `{% game "secret" %}`. Each one is an HTML file in `src/_includes/games/` and a script in `src/assets/js/`.
+There are also two small demos, which work anywhere with `{% game "bull" %}` and `{% game "secret" %}`. Each one is an HTML file in `src/_includes/games/` and a script in `src/assets/js/`.
 
 ## Adding a section
 

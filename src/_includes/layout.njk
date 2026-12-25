@@ -44,9 +44,9 @@
     <a class="site-name" href="/">{{ site.name }}</a>
     <nav aria-label="Main">
       <ul>
-        {% for section in sections %}{% if not section.hideInNav %}
+        {% for section in sections %}
         <li><a href="{{ section.url }}"{% if page.url == section.url %} aria-current="page"{% elif page.url and section.url in page.url %} aria-current="true"{% endif %}>{{ section.name }}</a></li>
-        {% endif %}{% endfor %}
+        {% endfor %}
       </ul>
     </nav>
   </header>

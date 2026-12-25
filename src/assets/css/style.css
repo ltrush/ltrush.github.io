@@ -431,28 +431,6 @@ textarea {
 }
 
 /* Games */
-.games {
-  display: grid;
-  gap: 64px;
-  margin-top: 64px;
-}
-.games h2 + p {
-  margin-top: 4px;
-}
-.games .game {
-  margin-top: 24px;
-}
-.game canvas {
-  display: block;
-  width: 100%;
-  border-radius: var(--radius);
-  background: var(--surface);
-  cursor: grab;
-  touch-action: none;
-}
-.game canvas:active {
-  cursor: grabbing;
-}
 .game .note {
   margin-top: 8px;
 }
