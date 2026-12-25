@@ -3,6 +3,7 @@
 
 const canvas = document.querySelector(".compass canvas");
 const ctx = canvas.getContext("2d");
+const isLost = "lost" in canvas.dataset;
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
 const PEER_TIMEOUT_MS = 10_000;
@@ -68,8 +69,9 @@ function drawNeedle(bearing) {
   drawLine(tip, pointFrom(bearing - 24, 14), ORANGE);
 }
 
-// Until the visitor moves, show the reading from the photo on the project page
-const shown = { bearing: 282, distance: 8, unit: "m", section: "", hasPeer: true };
+// Until the visitor moves, show the reading from the photo on the project page.
+// The "page not found" page never finds a peer.
+const shown = { bearing: 282, distance: 8, unit: "m", section: "", hasPeer: !isLost };
 let target = shown.bearing;
 let frame = 0;
 let peerTimer = 0;
@@ -123,8 +125,10 @@ function onPointer(event) {
   const link = event.target.closest?.("[data-section]");
   pointAt(event.clientX, event.clientY, link?.dataset.section);
 }
-addEventListener("pointermove", onPointer);
-addEventListener("pointerdown", onPointer);
+if (!isLost) {
+  addEventListener("pointermove", onPointer);
+  addEventListener("pointerdown", onPointer);
+}
 
 for (const link of document.querySelectorAll("[data-section]")) {
   link.addEventListener("focus", () => {

@@ -430,6 +430,120 @@ textarea {
   margin-top: 16px;
 }
 
+/* Games */
+.games {
+  display: grid;
+  gap: 64px;
+  margin-top: 64px;
+}
+.games h2 + p {
+  margin-top: 4px;
+}
+.games .game {
+  margin-top: 24px;
+}
+.game canvas {
+  display: block;
+  width: 100%;
+  border-radius: var(--radius);
+  background: var(--surface);
+  cursor: grab;
+  touch-action: none;
+}
+.game canvas:active {
+  cursor: grabbing;
+}
+.game .note {
+  margin-top: 8px;
+}
+.game-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-top: 16px;
+}
+.game-controls .note {
+  margin: 0;
+}
+.arena {
+  position: relative;
+  height: 320px;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: #e9d3a4;
+  cursor: none;
+  touch-action: none;
+}
+.arena > * {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+.bull {
+  width: 150px;
+  border-radius: 0;
+}
+.cloth {
+  width: 60px;
+  fill: #b3282d;
+}
+.cloth.blue {
+  fill: #2f6db5;
+}
+.cloth .fold {
+  fill: none;
+  stroke: #17201a;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.terminal {
+  padding: 16px;
+  border: 1px solid light-dark(#050505, var(--border));
+  border-radius: var(--radius);
+  background: #050505;
+  color: #d6d6d6;
+  font: var(--size-small) / 1.5 ui-monospace, Menlo, Consolas, monospace;
+}
+.terminal-output {
+  height: 216px;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.terminal .typed {
+  color: #ffffff;
+}
+.terminal form {
+  display: block;
+  margin: 0;
+}
+.terminal label {
+  display: flex;
+  gap: 1ch;
+  margin: 0;
+  color: #ffffff;
+  font-weight: 400;
+}
+.terminal input[type="text"] {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+}
+.terminal:focus-within {
+  outline: 2px solid var(--link-hover);
+  outline-offset: 4px;
+}
+.terminal input:focus {
+  outline: none;
+}
+
 /* A short crossfade between pages */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition {

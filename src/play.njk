@@ -1,0 +1,26 @@
+---
+layout: layout.njk
+title: Play
+description: Shoot hoops, lead a robot bull around, or try to read Luke Trusheim’s secret.
+permalink: /play/
+---
+<h1>Play</h1>
+<p class="lead">You did say you were bored.</p>
+
+<div class="games">
+  <section>
+    <h2>Shoot some hoops</h2>
+    <p>Pull the ball back and let go. The hoop is always in the same spot, but you aren’t.</p>
+    {% game "hoop" %}
+  </section>
+  <section>
+    <h2>Lead The Bull around</h2>
+    <p>This is <a href="/projects/bull-robot/">a robot I worked on</a>. It follows you, but only if you’re holding something red.</p>
+    {% game "bull" %}
+  </section>
+  <section>
+    <h2>Read my secret</h2>
+    <p>I left a secret in <a href="/projects/secret-keeper-driver/">a device driver I wrote</a>. Only its owner can read it, and that isn’t you.</p>
+    {% game "secret" %}
+  </section>
+</div>

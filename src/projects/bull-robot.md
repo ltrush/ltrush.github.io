@@ -16,6 +16,10 @@ links:
 
 The Bull is an autonomous mobile robot. It finds people with a neural network, checks whether they're holding something red, and drives toward them.
 
+## Try it
+
+{% game "bull" %}
+
 ## How it works
 
 Finding people

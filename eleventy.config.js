@@ -43,6 +43,12 @@ function projectSortKey({ start, end }) {
   return (ongoing ? 1_000_000 : 0) + year * 100 + (month || 0);
 }
 
+// Adds a content hash so browsers pick up new CSS and JS right after a deploy
+function versioned(url) {
+  const hash = crypto.createHash("sha256").update(fs.readFileSync(`src${url}`)).digest("hex");
+  return `${url}?v=${hash.slice(0, 8)}`;
+}
+
 export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "src/assets": "assets", "src/images": "images", CNAME: "CNAME" });
 
@@ -97,11 +103,7 @@ export default function (eleventyConfig) {
     date.toLocaleDateString("en-US", { dateStyle: "long", timeZone: "UTC" }),
   );
   eleventyConfig.addFilter("isoDate", (date) => date.toISOString().slice(0, 10));
-  // Adds a content hash so browsers pick up new CSS and JS right after a deploy
-  eleventyConfig.addFilter("versioned", (url) => {
-    const hash = crypto.createHash("sha256").update(fs.readFileSync(`src${url}`)).digest("hex");
-    return `${url}?v=${hash.slice(0, 8)}`;
-  });
+  eleventyConfig.addFilter("versioned", versioned);
 
   const caption = (text) => (text ? `<figcaption>${escapeHtml(text)}</figcaption>` : "");
 
@@ -110,6 +112,11 @@ export default function (eleventyConfig) {
     (src, alt, text) =>
       `<figure><a class="zoom" href="${src}"><img src="${src}" alt="${escapeHtml(alt)}"></a>${caption(text)}</figure>`,
   );
+  // Games live in src/_includes/games/<name>.html and src/assets/js/<name>.js
+  eleventyConfig.addShortcode("game", (name) => {
+    const html = fs.readFileSync(`src/_includes/games/${name}.html`, "utf8").trim();
+    return `${html}<script type="module" src="${versioned(`/assets/js/${name}.js`)}"></script>`;
+  });
   eleventyConfig.addShortcode(
     "youtube",
     (id, title, text) =>

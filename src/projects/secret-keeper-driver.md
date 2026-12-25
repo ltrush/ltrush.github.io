@@ -12,6 +12,12 @@ links:
 
 This is a character device driver for Minix 3 that lets processes store and retrieve a secret through `/dev/secret`. Only one user can hold the secret at a time, and only the owner can read it. The owner can hand it to another user with an `ioctl` call. I wrote it for my operating systems class at Cal Poly.
 
+## Try it
+
+This terminal follows the same rules as the driver. I already wrote a secret to it, so you’ll have to find a way in.
+
+{% game "secret" %}
+
 ## What I built
 
 - `open()` logic that allows a single writer and only lets the owner read, returning `EACCES` or `ENOSPC` otherwise
