@@ -1,0 +1,13 @@
+---
+layout: layout.njk
+article: true
+---
+<article>
+  <header class="article-header">
+    <h1>{{ title }}</h1>
+    <p class="note"><time datetime="{{ page.date | isoDate }}">{{ page.date | longDate }}</time></p>
+  </header>
+  <div class="prose">
+    {{ content | safe }}
+  </div>
+</article>

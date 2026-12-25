@@ -1,8 +1,5 @@
-module.exports = {
-  eleventyComputed: {
-    title: (data) => (data.project ? data.project.title : data.title),
-    description: (data) =>
-      data.project ? data.project.description : data.description,
-    ogImage: (data) => (data.project ? data.project.image : data.ogImage),
-  },
+export default {
+  layout: "project.njk",
+  // Projects with an `external` link go straight there and don't get a page here
+  permalink: (data) => (data.external ? false : `/projects/${data.page.fileSlug}/`),
 };

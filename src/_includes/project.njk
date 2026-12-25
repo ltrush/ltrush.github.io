@@ -1,0 +1,19 @@
+---
+layout: layout.njk
+article: true
+script: /assets/js/zoom.js
+---
+<article>
+  <header class="article-header">
+    <h1>{{ title }}</h1>
+    <p class="lead">{{ description }}</p>
+    <p class="note">{{ { start: start, end: end } | dateRange }}. {{ tech }}.</p>
+    {% if links %}
+    <p class="note">{% for link in links %}<a href="{{ link.url }}">{{ link.label }}</a>{% endfor %}</p>
+    {% endif %}
+  </header>
+  <div class="prose">
+    {% if not hideHero %}<figure><a class="zoom" href="{{ image }}"><img src="{{ image }}" alt="{{ alt }}" loading="eager" fetchpriority="high"></a></figure>{% endif %}
+    {{ content | safe }}
+  </div>
+</article>

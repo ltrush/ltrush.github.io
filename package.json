@@ -1,11 +1,19 @@
 {
   "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
-    "dev": "npx @11ty/eleventy --serve",
-    "build": "npx @11ty/eleventy"
+    "dev": "eleventy --serve",
+    "build": "eleventy",
+    "test": "node scripts/check-links.js",
+    "resume": "sh scripts/fetch-resume.sh"
   },
   "devDependencies": {
-    "@11ty/eleventy": "^3.0.0",
-    "@11ty/eleventy-img": "^7.0.0"
+    "@11ty/eleventy": "^3.2.0",
+    "@11ty/eleventy-img": "^7.1.1",
+    "@11ty/eleventy-plugin-rss": "^4.0.1",
+    "markdown-it-deflist": "^4.0.0"
   }
 }

@@ -1,48 +1,63 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-   <head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1" />
-	{% set pageTitle = (title + " — " + site.name) if title else site.defaultTitle %}
-	{% set pageDescription = description or site.description %}
-	{% set pageOgImage = ogImage or site.ogImage %}
-	<title>{{ pageTitle }}</title>
-	<meta name="description" content="{{ pageDescription }}">
-	<link rel="canonical" href="{{ page.url | absoluteUrl(site.url) }}">
-
-	<meta property="og:type" content="{{ 'article' if project else 'website' }}">
-	<meta property="og:site_name" content="{{ site.name }}">
-	<meta property="og:title" content="{{ pageTitle }}">
-	<meta property="og:description" content="{{ pageDescription }}">
-	<meta property="og:url" content="{{ page.url | absoluteUrl(site.url) }}">
-	<meta property="og:image" content="{{ pageOgImage | absoluteUrl(site.url) }}">
-	<meta name="twitter:card" content="summary_large_image">
-	<meta name="twitter:title" content="{{ pageTitle }}">
-	<meta name="twitter:description" content="{{ pageDescription }}">
-	<meta name="twitter:image" content="{{ pageOgImage | absoluteUrl(site.url) }}">
-
-	<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-	<link rel="stylesheet" href="/assets/css/styles.min.css" />
-	<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  </head>
-
-  <body>
-	{% include "navbar.njk" %}
-
-	<main>
-	  {{ content | safe }}
-	</main>
-
-	{% include "footer.njk" %}
-
-	<div class="lightbox" id="project-image-lightbox" hidden aria-hidden="true">
-	  <div class="lightbox-dialog" role="dialog" aria-modal="true" aria-label="Expanded project image">
-		<button class="lightbox-close" id="project-image-lightbox-close" type="button" aria-label="Close expanded image">X</button>
-		<img class="lightbox-image" id="project-image-lightbox-image" src="" alt="">
-		<p class="lightbox-caption" id="project-image-lightbox-caption" hidden></p>
-	  </div>
-	</div>
-
-	<script src="/assets/js/scripts.js"></script>
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% set pageTitle = (title + " | " + site.name) if title else site.name %}
+  {% set pageDescription = description or site.description %}
+  {% set pageImage = (image or site.image) | fullUrl %}
+  <title>{{ pageTitle }}</title>
+  <meta name="description" content="{{ pageDescription }}">
+  <link rel="canonical" href="{{ page.url | fullUrl }}">
+  <meta property="og:type" content="{{ 'article' if article else 'website' }}">
+  <meta property="og:site_name" content="{{ site.name }}">
+  <meta property="og:title" content="{{ title or site.name }}">
+  <meta property="og:description" content="{{ pageDescription }}">
+  <meta property="og:url" content="{{ page.url | fullUrl }}">
+  <meta property="og:image" content="{{ pageImage }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="alternate" type="application/atom+xml" title="Essays by {{ site.name }}" href="/feed.xml">
+  <link rel="preload" href="/assets/fonts/literata.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | versioned }}">
+  {% if script %}<script type="module" src="{{ script | versioned }}"></script>{% endif %}
+  {% if page.url == "/" %}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "{{ site.name }}",
+      "url": "{{ site.url }}",
+      "jobTitle": "Computer Engineer",
+      "worksFor": { "@type": "Organization", "name": "Fortinet" },
+      "alumniOf": { "@type": "CollegeOrUniversity", "name": "California Polytechnic State University, San Luis Obispo" },
+      "sameAs": ["{{ site.github }}", "{{ site.linkedin }}"]
+    }
+  </script>
+  {% endif %}
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  {% if page.url != "/" %}
+  <header class="site-header">
+    <a class="site-name" href="/">{{ site.name }}</a>
+    <nav aria-label="Main">
+      <ul>
+        {% for section in sections %}
+        <li><a href="{{ section.url }}"{% if page.url == section.url %} aria-current="page"{% elif page.url and section.url in page.url %} aria-current="true"{% endif %}>{{ section.name }}</a></li>
+        {% endfor %}
+      </ul>
+    </nav>
+  </header>
+  {% endif %}
+  <main id="main"{% if mainClass %} class="{{ mainClass }}"{% endif %}>
+    {{ content | safe }}
+  </main>
+  <footer class="site-footer">
+    <a href="{{ site.github }}">GitHub</a>
+    <a href="{{ site.linkedin }}">LinkedIn</a>
+    <a href="{{ site.resume }}">Resume</a>
+  </footer>
+</body>
 </html>
