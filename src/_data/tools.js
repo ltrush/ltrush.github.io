@@ -7,4 +7,10 @@ export default [
     description:
       "Enter two places to see how much gas the drive takes and what it costs. It’s set up for my 2026 Camry XSE, but you can change the mpg and gas price.",
   },
+  {
+    name: "Set Analyzer",
+    url: "/set-analyzer/",
+    description:
+      "Enter a SET board and find out whether it has a set, without being shown where. It can also read the cards from a photo if you have an Anthropic API key.",
+  },
 ];
