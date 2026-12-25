@@ -1,0 +1,16 @@
+---
+layout: layout.njk
+title: Tools
+description: Small web tools Luke Trusheim built and uses, like a gas cost calculator for road trips.
+permalink: /tools/
+---
+<h1>Tools</h1>
+<p class="lead">Things I built because I needed them. You can use them too.</p>
+<ul class="entries">
+  {% for tool in tools %}
+  <li>
+    <h2><a href="{{ tool.url }}">{{ tool.name }}</a></h2>
+    <p>{{ tool.description }}</p>
+  </li>
+  {% endfor %}
+</ul>

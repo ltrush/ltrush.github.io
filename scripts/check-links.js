@@ -2,10 +2,13 @@
 import fs from "node:fs";
 import path from "node:path";
 import site from "../src/_data/site.js";
+import tools from "../src/_data/tools.js";
 
 const OUTPUT = "_site";
 const files = fs.readdirSync(OUTPUT, { recursive: true }).filter((file) => file.endsWith(".html"));
 const problems = [];
+// Tools are deployed from their own repos, so they are never in _site
+const toolUrls = new Set(tools.map((tool) => tool.url));
 
 function exists(pathname) {
   const target = path.join(OUTPUT, decodeURIComponent(pathname));
@@ -26,7 +29,7 @@ for (const file of files) {
   ];
   for (const url of new Set(urls)) {
     const { origin, pathname, hash } = new URL(url, pageUrl);
-    if (origin !== site.url) continue;
+    if (origin !== site.url || toolUrls.has(pathname)) continue;
     if (url.startsWith("#")) {
       if (!html.includes(`id="${hash.slice(1)}"`)) problems.push(`${file}: ${url}`);
     } else if (!exists(pathname)) {

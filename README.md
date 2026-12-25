@@ -71,6 +71,10 @@ Put images in `src/images/` at any size. The build converts them to WebP in seve
 
 There is also a small demo of The Bull, which works anywhere with `{% game "bull" %}`. It is an HTML file in `src/_includes/games/` and a script in `src/assets/js/`.
 
+## Adding a tool
+
+Tools live in their own repos, not in this one. Turn on GitHub Pages for the tool's repo and it will be at `luketrusheim.com/<repo name>/`. Once it's live, add its name, URL, and a short description to `src/_data/tools.js`. `npm test` doesn't check links to tools, so open the link yourself.
+
 ## Adding a section
 
 Sections are listed in `src/_data/sections.js`. Each one has the answer people pick on the home page and the name in the navigation. Add an entry there and a page at the same URL, like `src/about.njk`.
