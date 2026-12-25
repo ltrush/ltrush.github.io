@@ -1,7 +1,7 @@
 ---
 title: Reliable file transfer over UDP
 description: A file transfer protocol that survives lost, corrupted, and out-of-order packets.
-image: /images/Sliding-Window-Protocol.jpg
+image: /images/archive/Sliding-Window-Protocol.jpg
 alt: Sliding window protocol diagram showing a lost frame being resent
 start: 2025-05
 tech: C, UDP sockets

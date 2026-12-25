@@ -1,7 +1,7 @@
 ---
 title: Bare-metal digital camera
 description: A digital camera built from an STM32, a camera module, an LCD, and an SD card, with no operating system.
-image: /images/camera-flowchart.webp
+image: /images/archive/camera-flowchart.webp
 alt: Hand-drawn flowchart of the camera firmware
 start: 2025-05
 end: 2025-06

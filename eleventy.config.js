@@ -50,20 +50,26 @@ function versioned(url) {
 }
 
 export default function (eleventyConfig) {
-  eleventyConfig.addPassthroughCopy({ "src/assets": "assets", "src/images": "images", CNAME: "CNAME" });
+  const isLiveBuild = process.env.ELEVENTY_RUN_MODE === "build";
 
-  // Pages with `draft: true` show up in `npm run dev` but are never built for the live site
+  // Files in an "archive" folder are never copied to the live site
+  eleventyConfig.addPassthroughCopy(
+    { "src/assets": "assets", "src/images": "images", CNAME: "CNAME" },
+    { filter: (file) => !(isLiveBuild && file.split(/[\\/]/).includes("archive")) },
+  );
+
+  // Drafts and archived projects show up in `npm run dev` but are never built for the live site
   eleventyConfig.addPreprocessor("drafts", "md", (data) => {
-    if (data.draft && process.env.ELEVENTY_RUN_MODE === "build") return false;
+    if (isLiveBuild && (data.draft || data.archived)) return false;
   });
 
+  const byDate = (a, b) =>
+    projectSortKey(b.data) - projectSortKey(a.data) || a.data.title.localeCompare(b.data.title);
   eleventyConfig.addCollection("projects", (api) =>
-    api
-      .getFilteredByGlob("src/projects/*.md")
-      .sort(
-        (a, b) =>
-          projectSortKey(b.data) - projectSortKey(a.data) || a.data.title.localeCompare(b.data.title),
-      ),
+    api.getFilteredByGlob("src/projects/*.md").sort(byDate),
+  );
+  eleventyConfig.addCollection("archivedProjects", (api) =>
+    api.getFilteredByGlob("src/projects/archive/*.md").sort(byDate),
   );
   eleventyConfig.addCollection("essays", (api) =>
     api.getFilteredByGlob("src/essays/*.md").sort((a, b) => b.date - a.date),

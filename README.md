@@ -53,6 +53,12 @@ links:
 - `hideHero: true` leaves the image off the top of the page, for pages that start with a video.
 - Definition lists (`Term`, then `: definition` on the next line) work well for specs and glossaries.
 
+## Archiving a project
+
+Move its Markdown file to `src/projects/archive/`, and its images to `src/images/archive/` (then update the image paths in the file). Archived projects and images are left out of the live site, but you can still see them at the bottom of the Projects page in `npm run dev`. Move the files back to bring a project back.
+
+This repo is public, so anyone can still read archived files on GitHub.
+
 ## Images and video
 
 Put images in `src/images/` at any size. The build converts them to WebP in several sizes. These work in both essays and projects:
@@ -63,7 +69,7 @@ Put images in `src/images/` at any size. The build converts them to WebP in seve
 {% video "/images/demo.mp4", "/images/poster.webp", "Optional caption" %}
 ```
 
-There are also two small demos, which work anywhere with `{% game "bull" %}` and `{% game "secret" %}`. Each one is an HTML file in `src/_includes/games/` and a script in `src/assets/js/`.
+There is also a small demo of The Bull, which works anywhere with `{% game "bull" %}`. It is an HTML file in `src/_includes/games/` and a script in `src/assets/js/`.
 
 ## Adding a section
 

@@ -476,51 +476,6 @@ textarea {
   stroke-width: 2;
   stroke-linecap: round;
 }
-.terminal {
-  padding: 16px;
-  border: 1px solid light-dark(#050505, var(--border));
-  border-radius: var(--radius);
-  background: #050505;
-  color: #d6d6d6;
-  font: var(--size-small) / 1.5 ui-monospace, Menlo, Consolas, monospace;
-}
-.terminal-output {
-  height: 216px;
-  overflow-y: auto;
-  overflow-wrap: anywhere;
-  white-space: pre-wrap;
-}
-.terminal .typed {
-  color: #ffffff;
-}
-.terminal form {
-  display: block;
-  margin: 0;
-}
-.terminal label {
-  display: flex;
-  gap: 1ch;
-  margin: 0;
-  color: #ffffff;
-  font-weight: 400;
-}
-.terminal input[type="text"] {
-  flex: 1;
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: none;
-  color: inherit;
-}
-.terminal:focus-within {
-  outline: 2px solid var(--link-hover);
-  outline-offset: 4px;
-}
-.terminal input:focus {
-  outline: none;
-}
 
 /* A short crossfade between pages */
 @media (prefers-reduced-motion: no-preference) {

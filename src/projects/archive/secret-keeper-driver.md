@@ -1,7 +1,7 @@
 ---
 title: /dev/secret
 description: A Minix 3 device driver that holds one secret at a time and only gives it back to its owner.
-image: /images/secret_keeper.png
+image: /images/archive/secret_keeper.png
 alt: Terminal session where root writes to /dev/Secret, another user is denied, and root reads the secret back
 start: 2026-03
 tech: C, Minix 3
@@ -16,7 +16,7 @@ This is a character device driver for Minix 3 that lets processes store and retr
 
 This terminal follows the same rules as the driver. I already wrote a secret to it, so you’ll have to find a way in.
 
-{% game "secret" %}
+{% game "archive/secret" %}
 
 ## What I built
 
