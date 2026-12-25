@@ -36,11 +36,11 @@ function dateRange({ start, end }) {
   return `${formatMonth(start)} to ${formatMonth(end)}`;
 }
 
-// Ongoing projects first, then the most recently finished
+// Ongoing projects first (newest start first), then the most recently finished
 function projectSortKey({ start, end }) {
-  if (end === "present") return Infinity;
-  const { year, month } = parseMonth(end || start);
-  return year * 100 + (month || 0);
+  const ongoing = end === "present";
+  const { year, month } = parseMonth(ongoing ? start : end || start);
+  return (ongoing ? 1_000_000 : 0) + year * 100 + (month || 0);
 }
 
 export default function (eleventyConfig) {
