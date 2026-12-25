@@ -1,0 +1,28 @@
+---
+layout: layout.njk
+title: Projects
+description: Things Luke Trusheim has made, from an iOS app for a tennis league to handheld compasses that find your friends.
+permalink: /projects/
+---
+<h1>Projects</h1>
+<p class="lead">Things I’ve made for fun, for class, and for my mom.</p>
+{% macro projectList(projects) %}
+<ul class="entries">
+  {% for project in projects %}
+  {% set p = project.data %}
+  <li>
+    <h2><a href="{{ p.external or project.url }}">{{ p.title }}</a></h2>
+    <p>{{ p.description }}</p>
+    <p class="note">{{ p | dateRange }}</p>
+  </li>
+  {% endfor %}
+</ul>
+{% endmacro %}
+
+{{ projectList(collections.projects) }}
+
+{# Only has projects in `npm run dev` #}
+{% if collections.archivedProjects.length %}
+<p class="lead">Archived, only visible on your computer:</p>
+{{ projectList(collections.archivedProjects) }}
+{% endif %}

@@ -1,0 +1,20 @@
+---
+layout: layout.njk
+title: Essays
+description: Essays by Luke Trusheim.
+permalink: /essays/
+---
+<h1>Essays</h1>
+{% if collections.essays.length %}
+<ul class="entries">
+  {% for essay in collections.essays %}
+  <li>
+    <h2><a href="{{ essay.url }}">{{ essay.data.title }}</a></h2>
+    <p>{{ essay.data.description }}</p>
+    <p class="note"><time datetime="{{ essay.date | isoDate }}">{{ essay.date | longDate }}</time></p>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="lead">I haven’t published any yet. In the meantime, you can <a href="/projects/">see what I’ve made</a>.</p>
+{% endif %}
