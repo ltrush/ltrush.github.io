@@ -12,7 +12,7 @@
   font-display: swap;
 }
 
-/* One typeface in four sizes. Spacing uses 4, 8, 16, 24, 40, 64, and 96px. */
+/* One typeface in four sizes, except on the tiny gravestone. Spacing uses 4, 8, 16, 24, 40, 64, and 96px. */
 :root {
   color-scheme: light dark;
   --background: light-dark(#ffffff, #0f1511);
@@ -378,6 +378,30 @@ figcaption {
   width: auto;
   max-height: 640px;
   border-radius: 0;
+}
+
+.graveyard {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  font-size: var(--size-small);
+}
+.graveyard svg {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.graveyard .stone {
+  fill: var(--surface);
+}
+.graveyard text {
+  fill: currentColor;
+  stroke: none;
+  font-size: 9px;
 }
 
 .zoom-dialog {
