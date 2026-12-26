@@ -380,6 +380,29 @@ figcaption {
   border-radius: 0;
 }
 
+.graveyard {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: fit-content;
+}
+.graveyard svg {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.graveyard .stone {
+  fill: var(--surface);
+}
+.graveyard text {
+  fill: currentColor;
+  stroke: none;
+  font-size: var(--size-small);
+}
+
 .zoom-dialog {
   max-width: 96vw;
   max-height: 96vh;
